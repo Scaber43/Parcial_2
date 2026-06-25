@@ -1,0 +1,89 @@
+{
+  "info": {
+    "name": "API Productos Laravel",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET Listar Productos",
+      "request": {
+        "method": "GET",
+        "url": "{{BASE_URL}}/api/productos",
+        "header": [{ "key": "Accept", "value": "application/json" }]
+      },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('Status 200', function () { pm.response.to.have.status(200); });",
+        "pm.test('Respuesta es JSON', function () { pm.response.to.be.json; });",
+        "pm.test('Tiempo de respuesta < 500ms', function () { pm.expect(pm.response.responseTime).to.be.below(500); });"
+      ]}}]
+    },
+    {
+      "name": "POST Crear Producto",
+      "request": {
+        "method": "POST",
+        "url": "{{BASE_URL}}/api/productos",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"nombre\": \"Laptop HP 15\", \"descripcion\": \"Laptop 15 pulgadas Intel i5\", \"precio\": 12500.00, \"stock\": 10}"
+        }
+      },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('Status 201', function () { pm.response.to.have.status(201); });",
+        "pm.test('Respuesta es JSON', function () { pm.response.to.be.json; });",
+        "pm.test('Tiempo de respuesta < 500ms', function () { pm.expect(pm.response.responseTime).to.be.below(500); });"
+      ]}}]
+    },
+    {
+      "name": "GET Mostrar Producto",
+      "request": {
+        "method": "GET",
+        "url": "{{BASE_URL}}/api/productos/1",
+        "header": [{ "key": "Accept", "value": "application/json" }]
+      },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('Status 200', function () { pm.response.to.have.status(200); });",
+        "pm.test('Respuesta es JSON', function () { pm.response.to.be.json; });",
+        "pm.test('Tiempo de respuesta < 500ms', function () { pm.expect(pm.response.responseTime).to.be.below(500); });"
+      ]}}]
+    },
+    {
+      "name": "PUT Actualizar Producto",
+      "request": {
+        "method": "PUT",
+        "url": "{{BASE_URL}}/api/productos/1",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"precio\": 11999.00, \"stock\": 8}"
+        }
+      },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('Status 200', function () { pm.response.to.have.status(200); });",
+        "pm.test('Respuesta es JSON', function () { pm.response.to.be.json; });",
+        "pm.test('Tiempo de respuesta < 500ms', function () { pm.expect(pm.response.responseTime).to.be.below(500); });"
+      ]}}]
+    },
+    {
+      "name": "DELETE Eliminar Producto",
+      "request": {
+        "method": "DELETE",
+        "url": "{{BASE_URL}}/api/productos/1",
+        "header": [{ "key": "Accept", "value": "application/json" }]
+      },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('Status 200', function () { pm.response.to.have.status(200); });",
+        "pm.test('Tiempo de respuesta < 500ms', function () { pm.expect(pm.response.responseTime).to.be.below(500); });"
+      ]}}]
+    }
+  ],
+  "variable": [
+    { "key": "BASE_URL", "value": "http://127.0.0.1:8000" }
+  ]
+}
