@@ -1,0 +1,30 @@
+# STAGE 1: Dependencias Composer
+FROM composer:2.7 AS composer_build
+WORKDIR /app
+COPY composer.json composer.lock ./
+RUN composer install --no-dev --optimize-autoloader --no-scripts
+COPY . .
+
+# STAGE 2: Imagen de produccion minima
+FROM php:8.3-fpm-alpine AS production
+
+RUN apk add --no-cache libpng-dev oniguruma-dev libxml2-dev \
+    && docker-php-ext-install pdo_mysql mbstring gd opcache
+
+RUN echo "opcache.enable=1" >> /usr/local/etc/php/conf.d/opcache.ini \
+    && echo "opcache.memory_consumption=256" >> /usr/local/etc/php/conf.d/opcache.ini \
+    && echo "opcache.validate_timestamps=0" >> /usr/local/etc/php/conf.d/opcache.ini
+
+# Usuario no-root
+RUN addgroup -g 1000 laravel && adduser -u 1000 -G laravel -s /bin/sh -D laravel
+
+WORKDIR /var/www
+
+COPY --from=composer_build --chown=laravel:laravel /app/vendor ./vendor
+COPY --from=composer_build --chown=laravel:laravel /app/bootstrap ./bootstrap
+COPY --chown=laravel:laravel . .
+
+USER laravel
+
+EXPOSE 9000
+CMD ["php-fpm"]
